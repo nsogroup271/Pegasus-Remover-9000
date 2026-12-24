@@ -1,7 +1,10 @@
 import os, subprocess, sys, tkinter as tk
 from tkinter import ttk, messagebox
 
-FIXDIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):
+    FIXDIR = os.path.dirname(os.path.dirname(os.path.abspath(sys.executable)))
+else:
+    FIXDIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_BACKEND = "pegasus-remover-9000.onrender.com"
 GAME_EXE = r"C:\Program Files (x86)\Steam\steamapps\common\BigfootContent\Bigfoot\Binaries\Win64\BIGFOOT-Win64-Shipping.exe"
 
