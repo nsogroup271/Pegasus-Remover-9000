@@ -2486,10 +2486,11 @@ def main() -> int:
     args = ap.parse_args()
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    ensure_certs()
+    plain = os.environ.get("PLAIN", "").lower() in ("1", "true", "yes") or os.environ.get("RENDER") is not None
+    if not plain:
+        ensure_certs()
     load_state()
 
-    plain = os.environ.get("PLAIN", "").lower() in ("1", "true", "yes") or os.environ.get("RENDER") is not None
     if plain:
         port = int(os.environ.get("PORT", args.ports.split(",")[0].strip()))
         httpd = ThreadingHTTPServer((args.host, port), Handler)
