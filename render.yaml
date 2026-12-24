@@ -7,5 +7,5 @@ services:
     envVars:
       - key: HOST
         value: 0.0.0.0
-      - key: PYTHON_VERSION
-        value: 3.14.0
+      - key: PLAIN
+        value: "1"

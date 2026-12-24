@@ -2121,6 +2121,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _handle(self, method: str) -> None:
         path, _, query_str = self.path.partition("?")
+        if path == "/eos/puid" and method == "POST":
+            PuidCtlHandler.do_POST(self)
+            return
         auth = self.headers.get("Authorization") or ""
 
         if method == "GET" and path == "/ws/notifications":
@@ -2485,6 +2488,18 @@ def main() -> int:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     ensure_certs()
     load_state()
+
+    plain = os.environ.get("PLAIN", "").lower() in ("1", "true", "yes") or os.environ.get("RENDER") is not None
+    if plain:
+        port = int(os.environ.get("PORT", args.ports.split(",")[0].strip()))
+        httpd = ThreadingHTTPServer((args.host, port), Handler)
+        httpd.daemon_threads = True
+        log(f"plain HTTP listening on http://{args.host}:{port} (render/plain mode)")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            log("shutting down")
+        return 0
 
     servers = []
     for port_s in args.ports.split(","):
