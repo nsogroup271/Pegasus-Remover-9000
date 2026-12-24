@@ -1,0 +1,37 @@
+# State / runtime artifacts
+backend/state.json
+backend/state.tmp
+backend/logs/
+backend/certs/
+backend/__pycache__/
+backend/*.pyc
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Reverse-engineering / tooling caches
+.zword/
+objs/
+shots/
+quarantine-2023fix/
+clean-test-quarantine/
+refold/
+exe_scan/
+509980(1)/
+Detours/
+guest_env/
+harness/
+tools/
+OnlineFix-src/
+
+# Large archives
+*.rar
+*.zip
+
+# Temp / dumps
+*.tmp
+dec_*.txt
+fn_*.txt
+req_*.txt
