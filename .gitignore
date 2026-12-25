@@ -17,10 +17,42 @@ __pycache__/
 *.pyc
 *.pyo
 
+# State / runtime artifacts
+backend/state.json
+backend/state.tmp
+backend/logs/
+backend/certs/
+backend/__pycache__/
+backend/*.pyc
+
 # Local config (generated at runtime)
 bigfoot_backend.ini
 guest_env/
 state.json
+
+# Reverse-engineering / tooling caches
+.zword/
+objs/
+shots/
+quarantine-2023fix/
+clean-test-quarantine/
+refold/
+exe_scan/
+509980(1)/
+Detours/
+harness/
+tools/
+OnlineFix-src/
+
+# Large archives
+*.rar
+*.zip
+
+# Temp / dumps
+*.tmp
+dec_*.txt
+fn_*.txt
+req_*.txt
 
 # OS
 .DS_Store

@@ -1,0 +1,1 @@
+# No third-party dependencies: backend uses Python 3 standard library only.
