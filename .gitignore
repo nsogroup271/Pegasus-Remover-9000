@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+Output/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.idb
+*.exp
+*.ilk
+.vs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local config (generated at runtime)
+bigfoot_backend.ini
+guest_env/
+state.json
+
+# OS
+.DS_Store
+Thumbs.db
